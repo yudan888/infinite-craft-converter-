@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Craft Cursed Save Generator & Merger</title>
+<!-- Tailwind CSS for 'CodeVibe' Aesthetic -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                colors: {
+                    codevibe: {
+                        bg: '#0f172a',
+                        card: '#1e293b',
+                        border: '#334155',
+                        accent: '#38bdf8',
+                        accentHover: '#0ea5e9',
+                        text: '#f8fafc',
+                        muted: '#94a3b8'
+                    }
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body {
+        background-color: #0f172a;
+        color: #f8fafc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .glow {
+        box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.15);
+    }
+</style>
+</head>
+<body class="min-h-screen py-10 px-4 flex flex-col items-center">
+
+<div class="w-full max-w-4xl space-y-8">
+
+    <!-- Header Section -->
+    <header class="text-center space-y-2">
+        <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-400 to-indigo-500 bg-clip-text text-transparent">
+            ✨ Infinite Craft Cursed Injector & Merger
+        </h1>
+        <p class="text-codevibe-muted text-sm">
+            Generate custom cursed saves, compress formats, and merge files externally via InfiniBrowser.
+        </p>
+    </header>
+
+    <!-- STEP 1: Tutorial & Cursed JSON Template -->
+    <section class="bg-codevibe-card border border-codevibe-border rounded-2xl p-6 glow">
+        <div class="flex items-center space-x-3 mb-4">
+            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold text-sm">01</span>
+            <h2 class="text-xl font-semibold">Fresh Cursed Save Tutorial & Blueprint</h2>
+        </div>
+        
+        <p class="text-sm text-codevibe-muted mb-4">
+            Copy the template below into a local text editor, inject any chaotic elements or custom items you want, and save it as a <code class="text-sky-400 bg-codevibe-bg px-1.5 py-0.5 rounded">.json</code> file.
+        </p>
+
+        <!-- Code Box -->
+        <div class="relative">
+            <pre class="bg-codevibe-bg border border-codevibe-border p-4 rounded-xl text-xs text-sky-300 overflow-x-auto"><code>{
+  "name": "Cursed Save",
+  "version": "1.0",
+  "created": 1787737204287,
+  "updated": 0,
+  "instances": [],
+  "items": [
+    {"id": 0, "text": "Water", "emoji": "💧"},
+    {"id": 1, "text": "Fire", "emoji": "🔥"},
+    {"id": 2, "text": "Wind", "emoji": "🌬️"},
+    {"id": 3, "text": "Earth", "emoji": "🌍"},
+    {"id": 4, "text": "Cursed God", "emoji": "💀"},
+    {"id": 5, "text": "Quantum Spaghetti", "emoji": "🍝"}
+  ]
+}</code></pre>
+            <button onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)" class="absolute top-3 right-3 bg-codevibe-border hover:bg-slate-700 text-xs px-2.5 py-1.5 rounded text-codevibe-text transition">
+                Copy Template
+            </button>
+        </div>
+    </section>
+
+    <!-- STEP 2: Conversion Tool -->
+    <section class="bg-codevibe-card border border-codevibe-border rounded-2xl p-6 glow">
+        <div class="flex items-center space-x-3 mb-4">
+            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold text-sm">02</span>
+            <h2 class="text-xl font-semibold">JSON to GZ / .ic Converter</h2>
+        </div>
+
+        <p class="text-sm text-codevibe-muted mb-6">
+            Upload your customized JSON save file below to compress it into <code class="text-sky-400">.json.gz</code> and <code class="text-sky-400">.ic</code> formats.
+        </p>
+
+        <div class="flex flex-col items-center justify-center border-2 border-dashed border-codevibe-border rounded-xl p-8 bg-codevibe-bg/50 hover:border-sky-500/50 transition cursor-pointer relative" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+            <div id="status" class="text-center font-medium text-codevibe-text">
+                📁 Click here or drag & drop your JSON file
+            </div>
+            <p class="text-xs text-codevibe-muted mt-2">Supports standard Infinite Craft save JSON format</p>
+        </div>
+
+        <div class="mt-6 flex justify-center">
+            <button id="convertButton" disabled class="w-full sm:w-auto px-6 py-3 font-semibold text-sm rounded-xl bg-sky-500 text-slate-950 hover:bg-sky-400 disabled:bg-codevibe-border disabled:text-codevibe-muted disabled:cursor-not-allowed transition shadow-lg shadow-sky-500/10">
+                ⚡ Convert & Compress Save
+            </button>
+        </div>
+
+        <div id="downloads" class="mt-6 space-y-3"></div>
+    </section>
+
+    <!-- STEP 3: External Merger Guide & Link -->
+    <section class="bg-codevibe-card border border-codevibe-border rounded-2xl p-6 glow">
+        <div class="flex items-center space-x-3 mb-4">
+            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold text-sm">03</span>
+            <h2 class="text-xl font-semibold">Merge Saves via InfiniBrowser</h2>
+        </div>
+
+        <p class="text-sm text-codevibe-muted mb-4">
+            Since direct embedding is restricted by security policies, open the official InfiniBrowser tool in a new tab to combine your real save file with your newly converted cursed save file:
+        </p>
+
+        <ol class="list-decimal list-inside text-sm text-codevibe-muted space-y-2 mb-6 bg-codevibe-bg p-4 rounded-xl border border-codevibe-border">
+            <li>Click the link below to open the official save file merger tool.</li>
+            <li>Upload your <strong>Real Game Save</strong> and your <strong>Cursed Save (.ic / .json.gz)</strong>.</li>
+            <li>Merge the files to combine recipes and items cleanly.</li>
+            <li>Download the final file and import it directly into your game!</li>
+        </ol>
+
+        <div class="flex justify-center">
+            <a href="https://infinibrowser.wiki/tools/savefile-merger" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-6 py-3 font-semibold text-sm rounded-xl bg-indigo-500 text-white hover:bg-indigo-400 transition shadow-lg shadow-indigo-500/15">
+                🔗 Open InfiniBrowser Save File Merger
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const convertButton = document.getElementById("convertButton");
+const status = document.getElementById("status");
+const downloads = document.getElementById("downloads");
+
+let selectedFile = null;
+
+fileInput.addEventListener("change", () => {
+    selectedFile = fileInput.files[0];
+    downloads.innerHTML = "";
+    if (selectedFile) {
+        convertButton.disabled = false;
+        status.innerHTML = `✅ Selected: <span class="text-sky-400">${selectedFile.name}</span>`;
+    } else {
+        convertButton.disabled = true;
+        status.innerHTML = "📁 Click here or drag & drop your JSON file";
+    }
+});
+
+convertButton.addEventListener("click", async () => {
+    if (!selectedFile) return;
+    convertButton.disabled = true;
+    downloads.innerHTML = "";
+
+    try {
+        status.textContent = "Reading JSON payload...";
+        const text = await selectedFile.text();
+        const json = JSON.parse(text);
+
+        status.textContent = "Compressing stream via gzip...";
+        const encoder = new TextEncoder();
+        const inputBytes = encoder.encode(JSON.stringify(json));
+
+        const stream = new Blob([inputBytes]).stream().pipeThrough(new CompressionStream("gzip"));
+        const gzBlob = await new Response(stream).blob();
+
+        const originalName = selectedFile.name.replace(/\.[^/.]+$/, "");
+        const gzURL = URL.createObjectURL(gzBlob);
+        
+        downloads.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a class="flex items-center justify-center p-3 bg-codevibe-bg border border-codevibe-border hover:border-sky-500/50 rounded-xl text-sm font-medium transition text-codevibe-text" href="${gzURL}" download="${originalName}.json.gz">
+                    📦 Download ${originalName}.json.gz
+                </a>
+                <a class="flex items-center justify-center p-3 bg-codevibe-bg border border-codevibe-border hover:border-sky-500/50 rounded-xl text-sm font-medium transition text-codevibe-text" href="${gzURL}" download="${originalName}.ic">
+                    🎮 Download ${originalName}.ic
+                </a>
+            </div>
+        `;
+        status.innerHTML = `🎉 Success! Packed <span class="text-sky-400">${json.items ? json.items.length : 0} items</span>.`;
+    } catch (error) {
+        status.innerHTML = `<span class="text-red-400">❌ Error: ${error.message}</span>`;
+    }
+    convertButton.disabled = false;
+});
+</script>
+
+</body>
+</html>
